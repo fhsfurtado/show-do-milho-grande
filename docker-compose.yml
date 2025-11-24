@@ -1,0 +1,40 @@
+services:
+  # 1. Serviço do PHP
+  php:
+    build: ./docker/php
+    container_name: sdmg_php
+    volumes:
+      # Monta o código do projeto de fora para dentro do container
+      - .:/var/www/html
+    depends_on:
+      - database
+
+  # 2. Serviço do Servidor Web (Nginx)
+  webserver:
+    image: nginx:alpine
+    container_name: sdmg_nginx
+    ports:
+      # Você acessará: http://localhost:8080
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php
+
+  # 3. Serviço do Banco de Dados (MariaDB)
+  database:
+    image: mariadb:latest
+    container_name: sdmg_mariadb
+    environment:
+      MARIADB_ROOT_PASSWORD: root_password_muito_seguro
+      MARIADB_DATABASE: show_do_milho_db
+      MARIADB_USER: user_milho
+      MARIADB_PASSWORD: user_pass_seguro
+    volumes:
+      # Garante que os dados do banco persistam
+      - db-data:/var/lib/mysql
+
+# Definição de volumes (na raiz do arquivo)
+volumes:
+  db-data:

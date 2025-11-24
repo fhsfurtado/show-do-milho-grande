@@ -1,0 +1,66 @@
+/* --- HUD DO JOGO (Placar) --- */
+.game-hud {
+    background: rgba(0, 86, 179, 0.8);
+    border: 2px solid #ffc107;
+    border-radius: 15px;
+    padding: 15px 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+.hud-label {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #ddd;
+    display: block;
+}
+.hud-value {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #ffc107;
+    text-shadow: 1px 1px 2px black;
+}
+
+/* --- ANIMAÇÕES --- */
+@keyframes blinkGreen {
+    0% { background-color: #ffc107 !important; transform: scale(1.02); }
+    50% { background-color: #198754 !important; color: white !important; transform: scale(1.05); box-shadow: 0 0 20px #198754; }
+    100% { background-color: #ffc107 !important; transform: scale(1.02); }
+}
+
+@keyframes blinkRed {
+    0% { background-color: #ffc107 !important; transform: scale(1.02); }
+    50% { background-color: #dc3545 !important; color: white !important; transform: scale(1.05); box-shadow: 0 0 20px #dc3545; }
+    100% { background-color: #ffc107 !important; transform: scale(1.02); }
+}
+
+/* --- BOTÕES --- */
+.option-btn {
+    transition: all 0.2s;
+    border: 2px solid #6c757d;
+}
+.option-btn:hover {
+    transform: scale(1.01);
+    border-color: #ffc107;
+}
+.option-btn.selected {
+    background-color: #ffc107 !important;
+    color: #000 !important;
+    font-weight: bold;
+    border-color: #fff;
+    transform: scale(1.02);
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.6);
+}
+
+.blinking-correct { animation: blinkGreen 0.6s infinite; }
+.blinking-wrong { animation: blinkRed 0.6s infinite; }
+
+/* Esconde o botão confirmar inicialmente */
+#confirm-area {
+    visibility: hidden; 
+    opacity: 0;
+    transition: opacity 0.3s;
+    height: 60px;
+}
+#confirm-area.visible {
+    visibility: visible;
+    opacity: 1;
+}

@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<div class="text-center mt-5 text-white">
+    <h1 class="text-info display-1">PAROU! ✋</h1>
+    <h3>Você foi prudente e levou pra casa:</h3>
+    <h2 class="text-warning display-3">{{ prize }} espigas</h2>
+    <div class="mt-4">
+        <a href="{{ path('app_home') }}" class="btn btn-primary">Jogar de Novo</a>
+        <a href="{{ path('app_leaderboard') }}" class="btn btn-secondary">Ver Ranking</a>
+    </div>
+</div>
+{% endblock %}

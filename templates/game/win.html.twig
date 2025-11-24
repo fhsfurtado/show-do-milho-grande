@@ -1,0 +1,8 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<div class="text-center mt-5 text-white">
+    <h1 class="text-success display-1">PARABÉNS! 🌽</h1>
+    <h3>Você ganhou {{ prize }} espigas de ouro!</h3>
+    <a href="{{ path('app_home') }}" class="btn btn-primary mt-4">Jogar de Novo</a>
+</div>
+{% endblock %}

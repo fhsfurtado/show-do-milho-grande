@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+	<div class="container d-flex flex-column align-items-center justify-content-center min-vh-100">
+
+		<h1 class="display-1 fw-bold text-warning mb-5 text-center" style="text-shadow: 2px 2px 4px #000;">
+			SHOW DO MILHO GRANDE 🌽
+		</h1>
+
+		<div class="card bg-dark text-white border-warning p-4 shadow-lg" style="max-width: 500px; width: 100%;">
+			<div class="card-body">
+				<form action="{{ path('app_home') }}" method="post">
+					<div class="mb-4 text-center">
+						<label class="form-label text-uppercase fw-bold text-warning">Digite seu Nome</label>
+						<input type="text" name="player_name" required class="form-control form-control-lg text-center bg-secondary text-white border-warning" placeholder="Ex: Silvio Santos">
+					</div>
+
+					<button type="submit" class="btn btn-primary btn-lg w-100 mb-4 fw-bold py-3">
+						INICIAR JOGO
+					</button>
+				</form>
+
+				<div class="d-grid gap-2 border-top border-secondary pt-4">
+					<a href="{{ path('app_leaderboard') }}" class="btn btn-outline-warning">
+						Ver Placar (Ranking)
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
